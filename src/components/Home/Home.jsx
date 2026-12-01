@@ -1,368 +1,153 @@
-/* eslint-disable react/no-unescaped-entities */
-import { useNavigate } from "@router";
-import { BarChart3, Code, TrendingUp, Zap } from "lucide-react";
+import { useState } from "react";
+import { BarChart3, Code2, ArrowDown, ArrowRight, Download, TrendingUp, Zap, BriefcaseBusiness, MapPin, MessageCircle, PanelsTopLeft, ChartNoAxesCombined, Bot, Headset, Workflow, Megaphone, Mail, Search, Wallet, UsersRound, Database } from "lucide-react";
+import { Link } from "@router";
+import Button from "../ui/Button";
+import Badge from "../ui/Badge";
+import GlassCard from "../ui/GlassCard";
+import Reveal3D from "../ui/Reveal3D";
+import Section from "../ui/Section";
 import ProjectCard from "../ProjectCard/ProjectCard";
 
-const serviceSections = [
-  ["web-development", "Web Development", Code, "text-blue-500 dark:text-cyan-400"],
-  ["ai-automation", "AI Automation & CRM", Zap, "text-purple-500 dark:text-pink-400"],
-  ["digital-marketing", "Digital Marketing", TrendingUp, "text-orange-500 dark:text-orange-400"],
-  ["data-analysis", "Data Analysis", BarChart3, "text-green-500 dark:text-cyan-400"],
+const services = [
+  { id: "web-development", title: "Web Development", detail: "Responsive websites, dashboards, portals, and full stack applications.", Icon: Code2, tone: "brand" },
+  { id: "ai-automation", title: "AI Automation & CRM", detail: "AI workflows, CRM automation, lead handling, and business process optimization.", Icon: Zap, tone: "teal" },
+  { id: "digital-marketing", title: "Digital Marketing", detail: "SEO, campaign management, reporting dashboards, and growth support.", Icon: TrendingUp, tone: "lime" },
+  { id: "data-analysis", title: "Data Analysis", detail: "Business intelligence, analytics dashboards, KPI reporting, and decision-ready insights.", Icon: BarChart3, tone: "warm" },
 ];
 
-export default function Home() {
-  const navigate = useNavigate();
+const projects = [
+  { title: "Custom CRM Platform", description: "Pipeline management, follow-up reminders, reporting, and user roles.", link: "/contact?service=Web+Development&project=Custom+CRM+Platform", Icon: BriefcaseBusiness, service: "web-development" },
+  { title: "Logistics App with Real-Time GPS", description: "Dispatch workflows with GPS tracking, shipment updates, and operations dashboards.", link: "/contact?service=Web+Development&project=Logistics+App+with+GPS", Icon: MapPin, service: "web-development" },
+  { title: "WhatsApp Customer System", description: "Support, lead capture, follow-up automation, and customer engagement workflows.", link: "/contact?service=Web+Development&project=WhatsApp+Customer+System", Icon: MessageCircle, service: "web-development" },
+  { title: "Business Portfolio Platform", description: "Responsive portfolio platform with services, admin features, and content sections.", link: "/contact?service=Web+Development&project=Business+Portfolio+Platform", Icon: PanelsTopLeft, service: "web-development" },
+  { title: "Analytics Admin Dashboard", description: "Charts, KPIs, reporting filters, and business monitoring tools.", link: "/contact?service=Web+Development&project=Analytics+Admin+Dashboard", Icon: ChartNoAxesCombined, service: "web-development" },
+  { title: "AI CRM Automation", description: "Lead routing, follow-up automations, status tracking, and customer lifecycle workflows.", link: "/contact?service=AI+Automation&project=AI+CRM+Automation", Icon: Bot, service: "ai-automation" },
+  { title: "WhatsApp Lead Automation", description: "Qualification, auto-replies, team assignment, and inquiry management.", link: "/contact?service=AI+Automation&project=WhatsApp+Lead+Automation", Icon: MessageCircle, service: "ai-automation" },
+  { title: "Intelligent Support Assistant", description: "AI-assisted customer question handling, classification, and response workflows.", link: "/contact?service=AI+Automation&project=Intelligent+Support+Assistant", Icon: Headset, service: "ai-automation" },
+  { title: "Workflow Automation Suite", description: "Forms, CRM, notifications, and approvals connected across business workflows.", link: "/contact?service=AI+Automation&project=Workflow+Automation+Suite", Icon: Workflow, service: "ai-automation" },
+  { title: "Social Media Campaign Manager", description: "Campaign planning, scheduling, and reporting support across channels.", link: "/contact?service=Digital+Marketing&project=Social+Media+Campaign+Manager", Icon: Megaphone, service: "digital-marketing" },
+  { title: "Email Marketing Automation", description: "Automated email journeys, segmentation, and nurture flows.", link: "/contact?service=Digital+Marketing&project=Email+Marketing+Automation", Icon: Mail, service: "digital-marketing" },
+  { title: "SEO Analytics Dashboard", description: "Rankings, technical fixes, performance analysis, and content opportunities.", link: "/contact?service=Digital+Marketing&project=SEO+Analytics+Dashboard", Icon: Search, service: "digital-marketing" },
+  { title: "Performance Marketing Reports", description: "Traffic, conversions, ad spend, cost per lead, and campaign reporting.", link: "/contact?service=Digital+Marketing&project=Performance+Marketing+Reports", Icon: TrendingUp, service: "digital-marketing" },
+  { title: "Sales Analytics Platform", description: "Sales dashboards with trend analysis, performance monitoring, and revenue reporting.", link: "/contact?service=Data+Analysis&project=Sales+Analytics+Platform", Icon: ChartNoAxesCombined, service: "data-analysis" },
+  { title: "Financial Dashboard", description: "Financial dashboard for expenses, revenue, budgeting, and key business metrics.", link: "/contact?service=Data+Analysis&project=Financial+Dashboard", Icon: Wallet, service: "data-analysis" },
+  { title: "Customer Behavior Analytics", description: "Behavior analysis, segmentation, and retention insights for product and marketing decisions.", link: "/contact?service=Data+Analysis&project=Customer+Behavior+Analytics", Icon: UsersRound, service: "data-analysis" },
+  { title: "Business Intelligence Platform", description: "Interactive reporting with dashboard filters, KPI visibility, and executive summaries.", link: "/contact?service=Data+Analysis&project=Business+Intelligence+Platform", Icon: Database, service: "data-analysis" },
+];
 
-  const services = [
-    {
-      id: "web-development",
-      icon: <Code size={40} className="text-orange-500" />,
-      title: "Web Development",
-      description: "Responsive websites, dashboards, custom portals, and scalable full-stack applications.",
-    },
-    {
-      id: "ai-automation",
-      icon: <Zap size={40} className="text-orange-500" />,
-      title: "AI Automation & CRM",
-      description: "AI workflows, CRM automation, lead handling systems, and business process optimization.",
-    },
-    {
-      id: "digital-marketing",
-      icon: <TrendingUp size={40} className="text-orange-500" />,
-      title: "Digital Marketing",
-      description: "SEO, campaign management, reporting dashboards, and performance-focused growth support.",
-    },
-    {
-      id: "data-analysis",
-      icon: <BarChart3 size={40} className="text-orange-500" />,
-      title: "Data Analysis",
-      description: "Business intelligence, analytics dashboards, KPI reporting, and decision-ready insights.",
-    },
-  ];
+const pricing = [
+  { name: "Starter", price: "500", description: "Ideal for landing pages and small business websites.", features: ["Responsive design", "Up to 5 core pages", "Contact form setup", "Basic deployment support"], plan: "Starter" },
+  { name: "Growth", price: "1200", description: "Best for CRM systems, portals, and integrated workflows.", features: ["Advanced responsive UI", "CRM or admin dashboard", "API integrations", "Priority support"], plan: "Growth", featured: true },
+  { name: "Scale", price: "2500", description: "For custom products, automation systems, and long-term support.", features: ["Full custom development", "AI and WhatsApp automation", "Real-time reporting systems", "Ongoing optimization support"], plan: "Scale" },
+];
 
-  const projects = [
-    {
-      title: "Custom CRM Platform",
-      description: "Fully functional CRM project with pipeline management, follow-up reminders, reporting, and user roles.",
-      link: "/contact?service=Web+Development&project=Custom+CRM+Platform",
-      image: "",
-      icon: "CRM",
-      service: "web-development",
-    },
-    {
-      title: "Logistics App with Real-Time GPS",
-      description: "Logistics and dispatch application with real-time GPS tracking, shipment updates, and operations dashboards.",
-      link: "/contact?service=Web+Development&project=Logistics+App+with+GPS",
-      image: "",
-      icon: "GPS",
-      service: "web-development",
-    },
-    {
-      title: "WhatsApp Customer System",
-      description: "Fully functional WhatsApp workflow for support, lead capture, follow-up automation, and customer engagement.",
-      link: "/contact?service=Web+Development&project=WhatsApp+Customer+System",
-      image: "",
-      icon: "WA",
-      service: "web-development",
-    },
-    {
-      title: "Business Portfolio Platform",
-      description: "Responsive portfolio platform with services, admin features, content sections, and conversion-focused pages.",
-      link: "/contact?service=Web+Development&project=Business+Portfolio+Platform",
-      image: "",
-      icon: "WEB",
-      service: "web-development",
-    },
-    {
-      title: "Analytics Admin Dashboard",
-      description: "Professional analytics dashboard with charts, KPIs, reporting filters, and business monitoring tools.",
-      link: "/contact?service=Web+Development&project=Analytics+Admin+Dashboard",
-      image: "",
-      icon: "BI",
-      service: "web-development",
-    },
-    {
-      title: "AI CRM Automation",
-      description: "Lead routing, follow-up automations, status tracking, and customer lifecycle workflows connected to CRM tools.",
-      link: "/contact?service=AI+Automation&project=AI+CRM+Automation",
-      image: "",
-      icon: "AI",
-      service: "ai-automation",
-    },
-    {
-      title: "WhatsApp Lead Automation",
-      description: "WhatsApp automation for qualification, auto-replies, team assignment, and inquiry management.",
-      link: "/contact?service=AI+Automation&project=WhatsApp+Lead+Automation",
-      image: "",
-      icon: "BOT",
-      service: "ai-automation",
-    },
-    {
-      title: "Intelligent Support Assistant",
-      description: "AI-assisted support system for customer questions, classification, and fast response workflows.",
-      link: "/contact?service=AI+Automation&project=Intelligent+Support+Assistant",
-      image: "",
-      icon: "GPT",
-      service: "ai-automation",
-    },
-    {
-      title: "Workflow Automation Suite",
-      description: "End-to-end automation flows connecting forms, CRM, notifications, and approvals across the business.",
-      link: "/contact?service=AI+Automation&project=Workflow+Automation+Suite",
-      image: "",
-      icon: "API",
-      service: "ai-automation",
-    },
-    {
-      title: "Social Media Campaign Manager",
-      description: "Campaign planning, scheduling, and reporting support across multiple channels.",
-      link: "/contact?service=Digital+Marketing&project=Social+Media+Campaign+Manager",
-      image: "",
-      icon: "SM",
-      service: "digital-marketing",
-    },
-    {
-      title: "Email Marketing Automation",
-      description: "Automated email journeys, campaign segmentation, and nurture flows focused on conversion performance.",
-      link: "/contact?service=Digital+Marketing&project=Email+Marketing+Automation",
-      image: "",
-      icon: "EM",
-      service: "digital-marketing",
-    },
-    {
-      title: "SEO Analytics Dashboard",
-      description: "SEO tracking dashboard for rankings, technical fixes, performance analysis, and content opportunities.",
-      link: "/contact?service=Digital+Marketing&project=SEO+Analytics+Dashboard",
-      image: "",
-      icon: "SEO",
-      service: "digital-marketing",
-    },
-    {
-      title: "Performance Marketing Reports",
-      description: "Reporting system for traffic, conversions, ad spend, cost per lead, and campaign ROI insights.",
-      link: "/contact?service=Digital+Marketing&project=Performance+Marketing+Reports",
-      image: "",
-      icon: "ROI",
-      service: "digital-marketing",
-    },
-    {
-      title: "Sales Analytics Platform",
-      description: "Sales dashboards with trend analysis, performance monitoring, and revenue reporting for decision-making.",
-      link: "/contact?service=Data+Analysis&project=Sales+Analytics+Platform",
-      image: "",
-      icon: "SQL",
-      service: "data-analysis",
-    },
-    {
-      title: "Financial Dashboard",
-      description: "Real-time financial dashboard for expenses, revenue, budgeting, and key business metrics.",
-      link: "/contact?service=Data+Analysis&project=Financial+Dashboard",
-      image: "",
-      icon: "FIN",
-      service: "data-analysis",
-    },
-    {
-      title: "Customer Behavior Analytics",
-      description: "Behavior analysis, segmentation, and retention insights to support smarter product and marketing decisions.",
-      link: "/contact?service=Data+Analysis&project=Customer+Behavior+Analytics",
-      image: "",
-      icon: "CX",
-      service: "data-analysis",
-    },
-    {
-      title: "Business Intelligence Platform",
-      description: "Interactive BI solution with reporting, dashboard filters, KPI visibility, and executive summaries.",
-      link: "/contact?service=Data+Analysis&project=Business+Intelligence+Platform",
-      image: "",
-      icon: "BI",
-      service: "data-analysis",
-    },
-  ];
+const technologies = ["MongoDB", "Express", "React", "Node", "Next.js", "TypeScript", "Python", "Django", "FastAPI", "PHP", "Laravel", "Vue"];
 
+function ServiceStack() {
   return (
-    <div className="mx-auto min-h-screen w-full bg-gradient-to-b from-white via-blue-50 to-cyan-50 transition-colors duration-300 dark:from-slate-950 dark:via-purple-950 dark:to-slate-950">
-      <aside className="relative w-full overflow-hidden text-black dark:text-white">
-        <div className="mx-auto max-w-7xl px-3 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-24">
-          <div className="flex flex-col-reverse items-center justify-between gap-6 sm:gap-8 lg:flex-row lg:gap-12">
-            <div className="mb-8 w-full space-y-4 text-center sm:space-y-6 lg:mb-0 lg:w-1/2 lg:space-y-8 lg:text-left">
-              <h2 className="text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl lg:text-6xl">
-                <span className="bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 bg-clip-text dark:from-orange-400 dark:via-pink-400 dark:to-purple-400">
-                  Muhammad Yousaf
-                </span>
-                <span className="mt-2 block bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-lg text-transparent dark:from-cyan-400 dark:to-blue-300 sm:mt-3 sm:text-2xl md:text-3xl lg:text-4xl">
-                  Full Stack Developer & AI Automation Expert
-                </span>
-              </h2>
-              <p className="text-sm font-medium leading-relaxed text-gray-700 dark:text-gray-300 sm:text-base lg:text-lg">
-                Hi, I'm Muhammad Yousaf with 5+ years of professional experience in web development, data analysis,
-                and AI automation. I build scalable MERN applications, CRM systems, dashboards, and business workflows
-                that are practical, responsive, and ready for real-world use.
-              </p>
-              <a
-                href="/Muhammad_Yousaf_Resume.pdf"
-                download="Muhammad_Yousaf_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-4 py-2 text-xs font-bold text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/50 sm:px-6 sm:py-3 sm:text-sm md:px-8 md:py-4 md:text-base"
-              >
-                <svg
-                  fill="white"
-                  width="18"
-                  height="18"
-                  className="sm:h-5 sm:w-5 md:h-6 md:w-6"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                >
-                  <path d="M1.571 23.664l10.531-10.501 3.712 3.701-12.519 6.941c-.476.264-1.059.26-1.532-.011l-.192-.13zm9.469-11.56l-10.04 10.011v-20.022l10.04 10.011zm6.274-4.137l4.905 2.719c.482.268.781.77.781 1.314s-.299 1.046-.781 1.314l-5.039 2.793-4.015-4.003 4.149-4.137zm-15.854-7.534c.09-.087.191-.163.303-.227.473-.271 1.056-.275 1.532-.011l12.653 7.015-3.846 3.835-10.642-10.612z" />
-                </svg>
-                <span>Download Resume</span>
-              </a>
-            </div>
-
-            <div className="mb-8 flex w-full justify-center lg:mb-0 lg:w-1/2">
-              <div className="group relative h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72 lg:h-96 lg:w-96">
-                <div className="absolute inset-0 animate-pulse rounded-full bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 opacity-75 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
-                <img
-                  className="relative h-full w-full rounded-full border-4 border-white object-cover shadow-2xl transition-transform duration-300 group-hover:scale-105 dark:border-slate-800"
-                  src="/images/yousaf.jpeg"
-                  alt="Yousaf's Profile"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-col items-center justify-center rounded-xl border border-cyan-100 bg-gradient-to-br from-white/80 to-cyan-50/80 px-4 py-8 shadow-lg backdrop-blur-sm dark:border-purple-700/50 dark:from-slate-800/80 dark:to-purple-900/80 sm:mt-10 sm:rounded-2xl sm:px-6 sm:py-10 sm:shadow-2xl md:px-8 md:py-12 lg:mt-12">
-            <h1 className="mb-6 text-center text-2xl font-black sm:mb-8 sm:text-3xl md:text-4xl">
-              My-<span className="text-orange-500 dark:text-orange-400">Services</span>
-            </h1>
-            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 md:gap-6">
-              {services.map((service, index) => (
-                <div
-                  key={index}
-                  onClick={() => navigate(`/service/${service.id}`)}
-                  className={`cursor-pointer rounded-lg border border-white/50 p-4 text-center shadow-md transition-all duration-300 hover:scale-105 hover:shadow-xl dark:border-white/10 sm:rounded-xl sm:p-5 sm:shadow-lg sm:hover:shadow-2xl md:rounded-2xl md:p-6 ${
-                    index === 0
-                      ? "bg-gradient-to-br from-blue-50 to-cyan-100 dark:from-blue-950 dark:to-cyan-900"
-                      : index === 1
-                        ? "bg-gradient-to-br from-purple-50 to-pink-100 dark:from-purple-950 dark:to-pink-900"
-                        : index === 2
-                          ? "bg-gradient-to-br from-green-50 to-teal-100 dark:from-green-950 dark:to-teal-900"
-                          : "bg-gradient-to-br from-orange-50 to-red-100 dark:from-orange-950 dark:to-red-900"
-                  }`}
-                >
-                  <div className="mb-2 flex justify-center sm:mb-3 md:mb-4">{service.icon}</div>
-                  <h3 className="mb-2 text-base font-bold text-gray-900 dark:text-white sm:text-lg md:text-xl">{service.title}</h3>
-                  <p className="text-xs font-medium text-gray-700 dark:text-gray-300 sm:text-sm">{service.description}</p>
+    <section id="services" className="relative mx-auto w-full max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="mb-8 max-w-2xl sm:mb-10">
+        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-brand">What I do</p>
+        <h2 className="text-3xl font-semibold tracking-tight text-text sm:text-4xl">Services built around your goals</h2>
+        <p className="mt-3 text-sm leading-6 text-muted sm:text-base">From a clear first release to connected systems, choose the area that fits your next step.</p>
+      </div>
+      <div className="stacking-cards-list">
+        {services.map(({ id, title, detail, Icon, tone }, index) => (
+          <Reveal3D key={id} stacked index={index}>
+            <Link to={`/service/${id}`} className="group block">
+              <GlassCard className="p-5 transition duration-300 group-hover:border-brand/40 group-hover:bg-surface-2/90 sm:p-6">
+                <div className="mb-5 flex items-center justify-between">
+                  <span className={`rounded-xl border p-3 ${tone === "teal" ? "border-teal/20 bg-teal/10 text-teal" : tone === "lime" ? "border-lime/20 bg-lime/10 text-lime" : tone === "warm" ? "border-warm/20 bg-warm/10 text-warm" : "border-brand/20 bg-brand/10 text-mint"}`}><Icon size={22} aria-hidden="true" /></span>
+                  <span className="font-mono text-xs text-muted">0{index + 1}</span>
                 </div>
+                <h3 className="text-lg font-semibold text-text">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{detail}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-mint">Explore service <ArrowRight size={14} aria-hidden="true" /></span>
+              </GlassCard>
+            </Link>
+          </Reveal3D>
+        ))}
+      </div>
+      <p className="mt-5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted"><ArrowDown size={13} aria-hidden="true" /> Scroll to explore services</p>
+    </section>
+  );
+}
+
+export default function Home() {
+  const [selectedService, setSelectedService] = useState(services[0].id);
+  const selectedProjects = projects.filter((project) => project.service === selectedService);
+  return (
+    <main className="relative z-10 w-full overflow-x-clip bg-transparent text-text">
+      <section className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl scroll-mt-20 items-center px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="relative z-10 grid w-full items-center gap-8 lg:grid-cols-[1.2fr_.8fr]">
+          <div className="order-2 text-center lg:order-1 lg:max-w-3xl lg:text-left">
+            <Badge className="mb-5">Available for select projects</Badge>
+            <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-text sm:text-5xl md:text-6xl lg:text-7xl">
+              I build digital systems that <span className="bg-gradient-to-r from-brand via-mint to-teal bg-clip-text text-transparent">move work forward.</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base lg:mx-0 lg:text-lg">
+              I&apos;m Muhammad Yousaf, a Full Stack Developer and AI Automation Expert. I build scalable web applications, CRM systems, dashboards, and business workflows.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <Button href="https://wa.me/923336005482">Let&apos;s talk <ArrowRight size={16} aria-hidden="true" /></Button>
+              <Button href="/Muhammad_Yousaf_Resume.pdf" variant="ghost" download="Muhammad_Yousaf_Resume.pdf"><Download size={16} aria-hidden="true" /> Download resume</Button>
+            </div>
+            <div className="mt-9 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 text-left sm:max-w-xl sm:gap-5">
+              {[[services.length, "service areas"], [projects.length, "project outlines"], [pricing.length, "pricing tiers"]].map(([value, label]) => (
+                <div key={label}><p className="font-mono text-2xl font-semibold text-mint sm:text-3xl">{value}</p><p className="mt-1 text-[10px] text-muted sm:text-xs">{label}</p></div>
               ))}
             </div>
           </div>
-
-          <div className="mt-8 flex flex-col items-center justify-center rounded-xl border border-blue-100 bg-gradient-to-br from-white/80 to-blue-50/80 px-4 py-8 shadow-lg backdrop-blur-sm dark:border-purple-700/50 dark:from-slate-800/80 dark:to-purple-900/80 sm:mt-10 sm:rounded-2xl sm:px-6 sm:py-10 sm:shadow-2xl md:px-8 md:py-12 lg:mt-12">
-            <h1 className="mb-2 text-center text-2xl font-black sm:text-3xl md:text-4xl">
-              My-<span className="text-orange-500 dark:text-orange-400">Projects</span>
-            </h1>
-            <p className="mb-6 text-center text-xs font-medium text-gray-600 dark:text-gray-400 sm:mb-8 sm:text-sm md:text-base">
-              Selected projects across web apps, CRM systems, real-time logistics, WhatsApp automation, and analytics.
-            </p>
-
-            {serviceSections.map(([serviceKey, label, Icon, iconColor]) => (
-              <div key={serviceKey} className="mb-12 w-full last:mb-0 lg:mb-16">
-                <h2 className="mb-4 flex items-center text-lg font-bold text-gray-900 dark:text-white sm:mb-6 sm:text-xl md:text-2xl">
-                  <Icon size={24} className={`mr-2 sm:mr-3 ${iconColor}`} /> {label}
-                </h2>
-                <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 md:gap-6">
-                  {projects
-                    .filter((project) => project.service === serviceKey)
-                    .map((project, index) => (
-                      <ProjectCard
-                        key={index}
-                        title={project.title}
-                        description={project.description}
-                        link={project.link}
-                        image={project.image}
-                        icon={project.icon}
-                      />
-                    ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border border-cyan-100 bg-gradient-to-br from-white/80 to-cyan-50/80 p-4 shadow-2xl backdrop-blur-sm dark:border-purple-700/50 dark:from-slate-800/80 dark:to-purple-900/80 sm:p-6 md:p-8">
-            <h1 className="mb-6 text-center text-2xl font-black sm:mb-8 sm:text-3xl md:text-4xl">
-              Service-<span className="text-orange-500 dark:text-orange-400">Pricing</span>
-            </h1>
-
-            <div className="grid w-full grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3 md:gap-8">
-              <div className="rounded-2xl border-2 border-gray-200 bg-gradient-to-br from-gray-50 to-blue-50 p-5 shadow-lg transition-all hover:-translate-y-1 hover:border-blue-500 hover:shadow-2xl dark:border-blue-800 dark:from-gray-900 dark:to-blue-950 sm:p-6 md:p-8">
-                <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">Starter</h3>
-                <p className="mb-4 font-medium text-gray-600 dark:text-gray-400">Ideal for landing pages and small business websites.</p>
-                <div className="mb-6">
-                  <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-4xl font-black text-transparent sm:text-5xl">$500</span>
-                  <span className="text-gray-600 dark:text-gray-400">/month</span>
-                </div>
-                <ul className="mb-8 space-y-3 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
-                  <li className="flex items-center"><span className="mr-3 text-xl text-blue-500 dark:text-blue-400">+</span> Responsive design</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-blue-500 dark:text-blue-400">+</span> Up to 5 core pages</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-blue-500 dark:text-blue-400">+</span> Contact form setup</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-blue-500 dark:text-blue-400">+</span> Basic deployment support</li>
-                </ul>
-                <button
-                  onClick={() => navigate("/contact?service=Service+Plan&plan=Starter&price=500")}
-                  className="w-full rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 px-4 py-3 font-bold text-white shadow-lg transition-all hover:scale-105 hover:from-blue-600 hover:to-cyan-600"
-                >
-                  Get Started
-                </button>
-              </div>
-
-              <div className="relative z-10 rounded-2xl border-2 border-orange-500 bg-gradient-to-br from-orange-50 to-pink-50 p-5 shadow-2xl transition-all dark:border-orange-600 dark:from-orange-950 dark:to-pink-950 sm:p-6 md:p-8 lg:scale-105">
-                <div className="mb-4 rounded-lg bg-gradient-to-r from-orange-500 to-pink-500 py-2 text-center text-sm font-bold text-white shadow-lg sm:py-3 sm:text-lg">
-                  Most Popular
-                </div>
-                <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">Growth</h3>
-                <p className="mb-4 font-medium text-gray-600 dark:text-gray-400">Best for CRM systems, portals, and integrated workflows.</p>
-                <div className="mb-6">
-                  <span className="bg-gradient-to-r from-orange-600 to-pink-600 bg-clip-text text-4xl font-black text-transparent sm:text-5xl">$1200</span>
-                  <span className="text-gray-600 dark:text-gray-400">/month</span>
-                </div>
-                <ul className="mb-8 space-y-3 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
-                  <li className="flex items-center"><span className="mr-3 text-xl text-orange-500 dark:text-orange-400">+</span> Advanced responsive UI</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-orange-500 dark:text-orange-400">+</span> CRM or admin dashboard</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-orange-500 dark:text-orange-400">+</span> API integrations</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-orange-500 dark:text-orange-400">+</span> Priority support</li>
-                </ul>
-                <button
-                  onClick={() => navigate("/contact?service=Service+Plan&plan=Growth&price=1200")}
-                  className="w-full rounded-lg bg-gradient-to-r from-orange-600 to-pink-600 px-4 py-3 font-bold text-white shadow-lg transition-all hover:scale-105 hover:from-orange-700 hover:to-pink-700"
-                >
-                  Get Started
-                </button>
-              </div>
-
-              <div className="rounded-2xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 p-5 shadow-lg transition-all hover:-translate-y-1 hover:border-purple-500 hover:shadow-2xl dark:border-purple-800 dark:from-purple-950 dark:to-pink-950 sm:p-6 md:p-8">
-                <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">Scale</h3>
-                <p className="mb-4 font-medium text-gray-600 dark:text-gray-400">For custom products, automation systems, and long-term support.</p>
-                <div className="mb-6">
-                  <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-4xl font-black text-transparent sm:text-5xl">$2500</span>
-                  <span className="text-gray-600 dark:text-gray-400">/month</span>
-                </div>
-                <ul className="mb-8 space-y-3 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
-                  <li className="flex items-center"><span className="mr-3 text-xl text-purple-500 dark:text-purple-400">+</span> Full custom development</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-purple-500 dark:text-purple-400">+</span> AI and WhatsApp automation</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-purple-500 dark:text-purple-400">+</span> Real-time reporting systems</li>
-                  <li className="flex items-center"><span className="mr-3 text-xl text-purple-500 dark:text-purple-400">+</span> Ongoing optimization support</li>
-                </ul>
-                <button
-                  onClick={() => navigate("/contact?service=Service+Plan&plan=Scale&price=2500")}
-                  className="w-full rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-3 font-bold text-white shadow-lg transition-all hover:scale-105 hover:from-purple-700 hover:to-pink-700"
-                >
-                  Get Started
-                </button>
-              </div>
+          <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+            <div className="relative block h-44 w-44 sm:h-56 sm:w-56 lg:h-[28rem] lg:w-[28rem]">
+              <div className="absolute -inset-3 rounded-[2rem] bg-brand/15 blur-2xl" />
+              <img src="/images/yousaf.jpeg" alt="Muhammad Yousaf" className="relative h-full w-full rounded-[2rem] border border-brand/30 object-cover shadow-[0_0_50px_rgba(61,220,151,.18)]" />
             </div>
           </div>
         </div>
-      </aside>
-    </div>
+        <div className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[10px] uppercase tracking-[.18em] text-muted lg:flex"><span className="h-8 w-px bg-gradient-to-b from-brand to-transparent" /> Scroll to explore</div>
+      </section>
+
+      <div className="relative z-10 overflow-hidden border-y border-white/10 bg-surface/50 py-4" aria-label="Technology stack">
+        <div className="tech-marquee flex w-max items-center gap-8 sm:gap-12" aria-hidden="true">
+          {[...technologies, ...technologies].map((technology, index) => <span key={`${technology}-${index}`} className="whitespace-nowrap font-mono text-xs text-muted sm:text-sm">{technology}<span className="ml-8 text-brand/70 sm:ml-12">/</span></span>)}
+        </div>
+      </div>
+
+      <ServiceStack />
+
+      <Section id="projects" eyebrow="Selected work" title="Project concepts, shaped for real workflows" description="Explore examples across development, automation, marketing, and analytics. Each project links to a prefilled inquiry." className="z-20">
+        <div className="mb-7 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by service">
+          {services.map((service) => <button key={service.id} type="button" role="tab" aria-selected={selectedService === service.id} onClick={() => setSelectedService(service.id)} className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors ${selectedService === service.id ? "border-brand/40 bg-brand/10 text-mint" : "border-white/10 text-muted hover:border-white/20 hover:text-text"}`}>{service.title}</button>)}
+        </div>
+        <div className="stacking-cards-list">
+          {selectedProjects.slice(0, 6).map((project, index) => <ProjectCard key={project.title} title={project.title} description={project.description} link={project.link} image={project.image} Icon={project.Icon} index={index} stacked />)}
+        </div>
+      </Section>
+
+      <Section id="pricing" eyebrow="Engagement" title="A clear place to start" description="These existing monthly tiers outline the kinds of work each engagement can include.">
+        <div className="grid gap-4 lg:grid-cols-3">
+          {pricing.map((plan, index) => (
+            <Reveal3D key={plan.name} index={index}>
+              <GlassCard className={`relative flex h-full flex-col p-6 sm:p-8 ${plan.featured ? "border-brand/40 bg-surface-2/90 shadow-[0_0_36px_rgba(61,220,151,.08)]" : ""}`}>
+                {plan.featured && <Badge className="mb-5 self-start">Most popular</Badge>}
+                <h3 className="text-2xl font-semibold text-text">{plan.name}</h3>
+                <p className="mt-2 min-h-12 text-sm leading-6 text-muted">{plan.description}</p>
+                <p className="mt-6"><span className="text-4xl font-semibold tracking-tight text-mint">${plan.price}</span><span className="ml-2 text-sm text-muted">/ month</span></p>
+                <ul className="my-7 flex-1 space-y-3 text-sm text-text/80">{plan.features.map((feature) => <li key={feature} className="flex gap-3"><span className="text-brand">+</span>{feature}</li>)}</ul>
+                <Button href={`/contact?service=Service+Plan&plan=${plan.plan}&price=${plan.price}`} variant={plan.featured ? "primary" : "ghost"} className="w-full">Choose {plan.name}</Button>
+              </GlassCard>
+            </Reveal3D>
+          ))}
+        </div>
+      </Section>
+
+      <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+        <GlassCard className="flex flex-col items-start justify-between gap-6 overflow-hidden border-brand/20 bg-[radial-gradient(ellipse_at_top_right,rgba(61,220,151,.13),transparent_50%)] p-6 sm:p-10 md:flex-row md:items-center">
+          <div><p className="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-brand">Have a project in mind?</p><h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-text sm:text-4xl">Let&apos;s make your next system simpler.</h2></div>
+          <Link to="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-bg transition hover:bg-mint">Start a conversation <ArrowRight size={16} aria-hidden="true" /></Link>
+        </GlassCard>
+      </section>
+    </main>
   );
 }

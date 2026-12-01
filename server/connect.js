@@ -1,5 +1,4 @@
 /* eslint-env node */
-/* global process */
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 

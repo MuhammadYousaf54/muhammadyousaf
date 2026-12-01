@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 import { useNavigate } from '@router'
 import { Mail, Lock, User, Building2, Briefcase, Apple, Github } from 'lucide-react'
+import GlassCard from "../ui/GlassCard";
 
 async function readApiResult(response) {
   let data = null
@@ -120,14 +121,14 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-black transition-colors py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700">
+    <main className="relative z-10 min-h-screen bg-transparent px-4 py-12 text-text sm:px-6 lg:px-8">
+      <GlassCard className="mx-auto max-w-md overflow-hidden rounded-2xl border-white/10 bg-surface/85 shadow-2xl">
         {/* Header */}
-        <div className="bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-8 text-center">
-          <h1 className="text-3xl font-bold text-white mb-2">
+        <div className="bg-gradient-to-r from-brand to-mint px-6 py-8 text-center">
+          <h1 className="mb-2 text-3xl font-bold text-bg">
             {isLogin ? 'Welcome Back' : 'Join Us'}
           </h1>
-          <p className="text-orange-100">
+          <p className="text-bg/80">
             {isLogin ? 'Sign in to your account' : 'Create a new account'}
           </p>
         </div>
@@ -140,8 +141,8 @@ export default function Login() {
               onClick={() => setIsLogin(true)}
               className={`flex-1 py-2 px-4 rounded-lg font-semibold transition-all ${
                 isLogin
-                  ? 'bg-orange-500 text-white shadow-lg'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300'
+                  ? 'bg-brand text-bg shadow-lg'
+                  : 'bg-surface-2 bg-surface text-text text-muted hover:bg-surface-2'
               }`}
             >
               Login
@@ -150,8 +151,8 @@ export default function Login() {
               onClick={() => setIsLogin(false)}
               className={`flex-1 py-2 px-4 rounded-lg font-semibold transition-all ${
                 !isLogin
-                  ? 'bg-orange-500 text-white shadow-lg'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300'
+                  ? 'bg-brand text-bg shadow-lg'
+                  : 'bg-surface-2 bg-surface text-text text-muted hover:bg-surface-2'
               }`}
             >
               Register
@@ -162,11 +163,11 @@ export default function Login() {
           {isLogin ? (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <label className="block text-sm font-semibold text-text mb-2">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 text-gray-400" size={20} />
+                  <Mail className="absolute left-3 top-3 text-muted" size={20} />
                   <input
                     type="email"
                     name="email"
@@ -174,17 +175,17 @@ export default function Login() {
                     onChange={handleInputChange}
                     placeholder="you@example.com"
                     required
-                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <label className="block text-sm font-semibold text-text mb-2">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-3 text-gray-400" size={20} />
+                  <Lock className="absolute left-3 top-3 text-muted" size={20} />
                   <input
                     type="password"
                     name="password"
@@ -192,25 +193,25 @@ export default function Login() {
                     onChange={handleInputChange}
                     placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                     required
-                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                   />
                 </div>
               </div>
 
               <div className="flex items-center justify-between text-sm">
-                <label className="flex items-center gap-2 text-gray-700 dark:text-gray-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-muted cursor-pointer">
                   <input type="checkbox" className="rounded" />
                   Remember me
                 </label>
-                <a href="#" className="text-orange-600 dark:text-orange-400 hover:underline font-semibold">
+                <button type="button" className="text-brand hover:underline font-semibold">
                   Forgot password?
-                </a>
+                </button>
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold py-3 rounded-lg hover:shadow-lg transition-all transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl bg-gradient-to-r from-brand to-mint py-3 font-bold text-bg transition-all hover:shadow-lg hover:shadow-brand/10 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? 'Please wait...' : 'Sign In'}
               </button>
@@ -220,7 +221,7 @@ export default function Login() {
             <form onSubmit={handleSubmit} className="space-y-4 max-h-[600px] overflow-y-auto pr-2">
               {/* Role Selection */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-3">
+                <label className="block text-sm font-semibold text-text mb-3">
                   Register As
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -229,12 +230,12 @@ export default function Login() {
                     onClick={() => handleRoleChange('Client')}
                     className={`p-4 rounded-lg border-2 transition-all ${
                       !isPartner
-                        ? 'border-orange-500 bg-orange-50 dark:bg-orange-900'
-                        : 'border-gray-300 dark:border-gray-600 hover:border-orange-300'
+                        ? 'border-brand/20 bg-surface-2 bg-brand'
+                        : 'border-white/10 border-white/10 hover:border-brand/20'
                     }`}
                   >
-                    <Briefcase className={`mx-auto mb-2 ${!isPartner ? 'text-orange-600' : 'text-gray-400'}`} size={24} />
-                    <p className={`font-semibold text-sm ${!isPartner ? 'text-orange-600 dark:text-orange-300' : 'text-gray-600 dark:text-gray-300'}`}>
+                    <Briefcase className={`mx-auto mb-2 ${!isPartner ? 'text-brand' : 'text-muted'}`} size={24} />
+                    <p className={`font-semibold text-sm ${!isPartner ? 'text-brand text-brand' : 'text-muted text-muted'}`}>
                       Client
                     </p>
                   </button>
@@ -243,12 +244,12 @@ export default function Login() {
                     onClick={() => handleRoleChange('Partner')}
                     className={`p-4 rounded-lg border-2 transition-all ${
                       isPartner
-                        ? 'border-orange-500 bg-orange-50 dark:bg-orange-900'
-                        : 'border-gray-300 dark:border-gray-600 hover:border-orange-300'
+                        ? 'border-brand/20 bg-surface-2 bg-brand'
+                        : 'border-white/10 border-white/10 hover:border-brand/20'
                     }`}
                   >
-                    <Building2 className={`mx-auto mb-2 ${isPartner ? 'text-orange-600' : 'text-gray-400'}`} size={24} />
-                    <p className={`font-semibold text-sm ${isPartner ? 'text-orange-600 dark:text-orange-300' : 'text-gray-600 dark:text-gray-300'}`}>
+                    <Building2 className={`mx-auto mb-2 ${isPartner ? 'text-brand' : 'text-muted'}`} size={24} />
+                    <p className={`font-semibold text-sm ${isPartner ? 'text-brand text-brand' : 'text-muted text-muted'}`}>
                       Partner
                     </p>
                   </button>
@@ -257,11 +258,11 @@ export default function Login() {
 
               {/* Full Name */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <label className="block text-sm font-semibold text-text mb-2">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="absolute left-3 top-3 text-gray-400" size={20} />
+                  <User className="absolute left-3 top-3 text-muted" size={20} />
                   <input
                     type="text"
                     name="fullName"
@@ -269,18 +270,18 @@ export default function Login() {
                     onChange={handleInputChange}
                     placeholder="Muhammad Yousaf"
                     required
-                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <label className="block text-sm font-semibold text-text mb-2">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 text-gray-400" size={20} />
+                  <Mail className="absolute left-3 top-3 text-muted" size={20} />
                   <input
                     type="email"
                     name="email"
@@ -288,14 +289,14 @@ export default function Login() {
                     onChange={handleInputChange}
                     placeholder="you@example.com"
                     required
-                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                   />
                 </div>
               </div>
 
               {/* Phone */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <label className="block text-sm font-semibold text-text mb-2">
                   Phone Number
                 </label>
                 <input
@@ -305,14 +306,14 @@ export default function Login() {
                   onChange={handleInputChange}
                   placeholder="+92 3336005482"
                   required
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                  className="w-full px-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                 />
               </div>
 
               {/* Company (Partners) */}
               {isPartner && (
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                  <label className="block text-sm font-semibold text-text mb-2">
                     Company/Organization
                   </label>
                   <input
@@ -322,7 +323,7 @@ export default function Login() {
                     onChange={handleInputChange}
                     placeholder="Your Company Name"
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                    className="w-full px-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                   />
                 </div>
               )}
@@ -331,7 +332,7 @@ export default function Login() {
               {!isPartner && (
                 <>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                    <label className="block text-sm font-semibold text-text mb-2">
                       Project Name
                     </label>
                     <input
@@ -340,12 +341,12 @@ export default function Login() {
                       value={formData.projectName}
                       onChange={handleInputChange}
                       placeholder="My Awesome Project"
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                      className="w-full px-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                    <label className="block text-sm font-semibold text-text mb-2">
                       Project Description
                     </label>
                     <textarea
@@ -354,7 +355,7 @@ export default function Login() {
                       onChange={handleInputChange}
                       placeholder="Describe your project briefly..."
                       rows="2"
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition resize-none"
+                      className="w-full px-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition resize-none"
                     />
                   </div>
                 </>
@@ -362,11 +363,11 @@ export default function Login() {
 
               {/* Password */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <label className="block text-sm font-semibold text-text mb-2">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-3 text-gray-400" size={20} />
+                  <Lock className="absolute left-3 top-3 text-muted" size={20} />
                   <input
                     type="password"
                     name="password"
@@ -374,18 +375,18 @@ export default function Login() {
                     onChange={handleInputChange}
                     placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                     required
-                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                   />
                 </div>
               </div>
 
               {/* Confirm Password */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <label className="block text-sm font-semibold text-text mb-2">
                   Confirm Password
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-3 text-gray-400" size={20} />
+                  <Lock className="absolute left-3 top-3 text-muted" size={20} />
                   <input
                     type="password"
                     name="confirmPassword"
@@ -393,13 +394,13 @@ export default function Login() {
                     onChange={handleInputChange}
                     placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                     required
-                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 outline-none transition"
+                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/10 bg-surface text-text focus:border-brand/20 focus:ring-2 focus:ring-brand/20 outline-none transition"
                   />
                 </div>
               </div>
 
               {/* Terms */}
-              <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-sm text-muted cursor-pointer">
                 <input type="checkbox" required className="rounded" />
                 <span>I agree to the Terms & Conditions</span>
               </label>
@@ -407,7 +408,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold py-3 rounded-lg hover:shadow-lg transition-all transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl bg-gradient-to-r from-brand to-mint py-3 font-bold text-bg transition-all hover:shadow-lg hover:shadow-brand/10 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? 'Please wait...' : 'Create Account'}
               </button>
@@ -415,14 +416,14 @@ export default function Login() {
           )}
 
           {errorMessage && (
-            <p className="text-center text-sm text-red-600 dark:text-red-400 mt-4">{errorMessage}</p>
+            <p className="text-center text-sm text-red-600 text-red-400 mt-4">{errorMessage}</p>
           )}
 
           {/* Divider */}
           <div className="my-6 flex items-center gap-4">
-            <div className="flex-1 border-t border-gray-300 dark:border-gray-600"></div>
-            <span className="text-gray-500 dark:text-gray-400 text-sm font-semibold">OR</span>
-            <div className="flex-1 border-t border-gray-300 dark:border-gray-600"></div>
+            <div className="flex-1 border-t border-white/10"></div>
+            <span className="text-muted text-muted text-sm font-semibold">OR</span>
+            <div className="flex-1 border-t border-white/10"></div>
           </div>
 
           {/* Social Login */}
@@ -430,9 +431,9 @@ export default function Login() {
             <button
               type="button"
               onClick={() => handleSocialLogin('Google')}
-              className="w-full flex items-center justify-center gap-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-white font-semibold py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition"
+              className="w-full flex items-center justify-center gap-3 bg-surface border border-white/10 text-text font-semibold py-3 rounded-lg hover:bg-surface-2 hover:bg-surface transition"
             >
-              <svg className="w-5 h-5" viewBox="0 0 24 24">
+              <svg className="w-5 h-5" viewBox="0 0 24">
                 <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                 <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
                 <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
@@ -444,7 +445,7 @@ export default function Login() {
             <button
               type="button"
               onClick={() => handleSocialLogin('Apple')}
-              className="w-full flex items-center justify-center gap-3 bg-black dark:bg-gray-900 text-white font-semibold py-3 rounded-lg hover:bg-gray-900 dark:hover:bg-black transition"
+              className="w-full flex items-center justify-center gap-3 bg-black bg-surface text-text font-semibold py-3 rounded-lg hover:bg-surface hover:bg-black transition"
             >
               <Apple size={20} />
               Sign with Apple
@@ -453,7 +454,7 @@ export default function Login() {
             <button
               type="button"
               onClick={() => handleSocialLogin('GitHub')}
-              className="w-full flex items-center justify-center gap-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-white font-semibold py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition"
+              className="w-full flex items-center justify-center gap-3 bg-surface border border-white/10 text-text font-semibold py-3 rounded-lg hover:bg-surface-2 hover:bg-surface transition"
             >
               <Github size={20} />
               Sign with GitHub
@@ -461,21 +462,21 @@ export default function Login() {
           </div>
 
           {/* Footer */}
-          <p className="text-center text-xs text-gray-500 dark:text-gray-400 mt-4">
+          <p className="text-center text-xs text-muted mt-4">
             Owner Admin email: muhammadyousaf5482@gmail.com
           </p>
-          <p className="text-center text-gray-700 dark:text-gray-300 text-sm mt-6">
+          <p className="text-center text-muted text-sm mt-6">
             {isLogin ? "Don't have an account? " : 'Already have an account? '}
             <button
               onClick={() => setIsLogin(!isLogin)}
-              className="text-orange-600 dark:text-orange-400 font-bold hover:underline"
+              className="text-brand text-brand font-bold hover:underline"
             >
               {isLogin ? 'Register here' : 'Login here'}
             </button>
           </p>
         </div>
-      </div>
-    </div>
+      </GlassCard>
+    </main>
   )
 }
 
